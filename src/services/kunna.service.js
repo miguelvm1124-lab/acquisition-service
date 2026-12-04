@@ -107,7 +107,7 @@ function buildFeatures(measurements, predictionDate) {
     return [consumo_t, consumo_t_1, consumo_t_2, hora, dia_semana, mes, dia_mes];
 }
 
-async function getFeatures() {
+async function acquireSample() {
 
     const timeRange = getTimeRange();
 
@@ -125,10 +125,21 @@ async function getFeatures() {
     );
     console.log('Features:', features);
 
-    // TODO 4: Devolver el vector.
-    return features;
+    // TODO 4: Devolver la muestra completa.
+    return {
+        source: "KUNNA",
+        deviceId: process.env.KUNNA_ALIAS,
+        magnitude: "electricityfacility",
+        metric: "kWh",
+        timeStart: timeRange.start,
+        timeEnd: timeRange.end,
+        predictionDate: timeRange.predictionDate,
+        measurements: measurements,
+        features: features,
+        featureCount: features.length
+    };
 }
 
 module.exports = {
-    getFeatures
+    acquireSample
 };
